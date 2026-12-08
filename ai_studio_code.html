@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiderShield – AI Climate Buddy (Concept Mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B3C5D;
+      --navy-dark: #072940;
+      --teal: #1C9C8F;
+      --teal-soft: #E6F6F4;
+      --orange: #F28C28;
+      --orange-soft: #FFF4E8;
+      --bg: #F3F6FA;
+      --card: #FFFFFF;
+      --text: #12263A;
+      --muted: #4A6075;
+      --border: #DCE5EE;
+
+      --green-bg: #DCFCE7;
+      --green-border: #86EFAC;
+      --green-text: #14532D;
+      --green-dot: #16A34A;
+
+      --amber-bg: #FEF3C7;
+      --amber-border: #FCD34D;
+      --amber-text: #78350F;
+      --amber-dot: #D97706;
+
+      --red-bg: #FEE2E2;
+      --red-border: #FCA5A5;
+      --red-text: #7F1D1D;
+      --red-dot: #DC2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      background: linear-gradient(135deg, #07263B 0%, #0B3C5D 55%, #12586B 100%);
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    /* Desktop stage & presenter bar */
+    .stage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 32px;
+      gap: 16px;
+    }
+
+    .presenter-bar {
+      width: 100%;
+      max-width: 860px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 12px 16px;
+      color: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .presenter-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .presenter-pill {
+      background: var(--orange);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .presenter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .p-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .p-btn.active {
+      background: var(--teal);
+      border-color: #6EE7DF;
+    }
+
+    .p-btn-orange {
+      background: var(--orange);
+      border-color: #FDBA74;
+    }
+
+    .stage.screenshot-clean .presenter-bar {
+      display: none;
+    }
+
+    .restore-bar-btn {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 999;
+      background: rgba(11, 60, 93, 0.9);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stage.screenshot-clean .restore-bar-btn {
+      display: block;
+    }
+
+    /* Phone Frame (exact 390px viewport width inside bezel) */
+    .phone-frame {
+      width: 414px;
+      max-width: 100%;
+      background: #0F172A;
+      border-radius: 44px;
+      padding: 12px;
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.45),
+        0 0 0 2px rgba(255, 255, 255, 0.16) inset;
+      position: relative;
+    }
+
+    .phone-screen {
+      width: 390px;
+      max-width: 100%;
+      height: 780px;
+      background: var(--bg);
+      border-radius: 34px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 440px) {
+      .stage {
+        padding: 0;
+      }
+      .presenter-bar {
+        display: none;
+      }
+      .phone-frame {
+        width: 100%;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .phone-screen {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+      }
+    }
+
+    /* Top Status & App Header */
+    .phone-status {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 20px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .notch-pill {
+      width: 96px;
+      height: 20px;
+      background: #061A29;
+      border-radius: 999px;
+    }
+
+    .app-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 6px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(11, 60, 93, 0.18);
+      z-index: 10;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), #25B8A9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #CBE7EF;
+      font-weight: 500;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #E2EEF5;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      min-height: 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: var(--navy);
+    }
+
+    .mockup-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mockup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(242, 140, 40, 0.2);
+      border: 1px solid rgba(242, 140, 40, 0.65);
+      color: #FFE4C4;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .mockup-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .intro-shortcut {
+      background: none;
+      border: none;
+      color: #AEEBE4;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 2px 4px;
+    }
+
+    /* Main Scrollable Content */
+    .screen-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      scroll-behavior: smooth;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Cards */
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--navy);
+    }
+
+    .screen-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .screen-subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(11, 60, 93, 0.05);
+    }
+
+    .card-navy {
+      background: linear-gradient(135deg, var(--navy) 0%, #12567A 100%);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .card-navy h2, .card-navy h3 {
+      color: #FFFFFF;
+    }
+
+    /* Buttons (Accessible >= 48px touch target) */
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(28, 156, 143, 0.28);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(242, 140, 40, 0.28);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+
+    .btn-soft {
+      background: var(--teal-soft);
+      color: #0D6158;
+      border: 1px solid #9EE0D8;
+    }
+
+    /* Welcome Screen */
+    .hero-box {
+      text-align: center;
+      padding: 20px 16px;
+    }
+
+    .hero-emblem {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .privacy-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .privacy-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .privacy-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .switch {
+      position: relative;
+      width: 54px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #CBD5E1;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      left: 4px;
+      bottom: 4px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--teal);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    .inline-alert {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .inline-alert.show {
+      display: block;
+    }
+
+    /* Setup Form Controls */
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .optional-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #EBF1F6;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .select-box, .input-box {
+      width: 100%;
+      min-height: 48px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .select-box:focus, .input-box:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .choice-chip.selected {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: #0B524A;
+    }
+
+    /* Today's Risk Screen */
+    .scenario-bar {
+      background: #E8EFF6;
+      border-radius: 14px;
+      padding: 4px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .scenario-btn {
+      min-height: 40px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .scenario-btn.active {
+      background: #FFFFFF;
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(11, 60, 93, 0.12);
+    }
+
+    .rider-context-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .risk-card {
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 2px solid;
+      transition: all 0.2s ease;
+    }
+
+    .risk-green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .risk-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .risk-red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .risk-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .risk-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .risk-icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .risk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-green { background: var(--green-dot); }
+    .dot-amber { background: var(--amber-dot); }
+    .dot-red { background: var(--red-dot); }
+
+    .risk-metric {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .risk-advice {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    /* Timeline Bar */
+    .timeline-slots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin: 12px 0 8px;
+    }
+
+    .t-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .t-bar {
+      width: 100%;
+      height: 28px;
+      border-radius: 8px;
+    }
+
+    .t-green { background: #22C55E; }
+    .t-amber { background: #F59E0B; }
+    .t-red { background: #EF4444; }
+
+    .t-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .timeline-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .voice-caption {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--teal-soft);
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      font-size: 16px;
+      color: var(--navy);
+      display: none;
+    }
+
+    .voice-caption.show {
+      display: block;
+    }
+
+    /* Chat Screen */
+    .chat-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #E8EFF6;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 290px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 16px;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+      color: var(--text);
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-chip {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--teal);
+      background: #FFFFFF;
+      color: #0D6158;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-chip:hover {
+      background: var(--teal-soft);
+    }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 8px;
+      min-width: 0;
+      font-size: 16px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mic-btn {
+      background: var(--orange-soft);
+      color: #B85B06;
+    }
+
+    .mic-btn.listening {
+      background: var(--red-dot);
+      color: #FFFFFF;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .send-btn {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    /* Weekly Summary Charts */
+    .chart-box {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 150px;
+      padding: 16px 8px 8px;
+      background: #F8FAFC;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin: 12px 0;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 6px;
+    }
+
+    .bar-stack {
+      width: 100%;
+      max-width: 28px;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .bar-breaks {
+      width: 100%;
+      background: var(--teal);
+      border-radius: 6px;
+    }
+
+    .bar-risk-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .bar-day {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .stat-sample {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #9A4A03;
+      background: var(--orange-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .thumb-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .thumb-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .thumb-btn.active-up {
+      background: var(--green-bg);
+      border-color: var(--green-dot);
+      color: var(--green-text);
+    }
+
+    .thumb-btn.active-down {
+      background: var(--amber-bg);
+      border-color: var(--amber-dot);
+      color: var(--amber-text);
+    }
+
+    /* Partner Dashboard */
+    .anon-banner {
+      background: #E6F6F4;
+      border: 1.5px solid var(--teal);
+      color: #0B4F48;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .zone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .zone-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 10px;
+      z-index: 10;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 4px 2px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--navy);
+      background: #EDF4FA;
+    }
+
+    .nav-btn.active svg {
+      color: var(--teal);
+    }
+
+    /* Modal for Gemini API Key */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 26, 41, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+  </style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- Desktop Presenter Toolbar (outside the 390px phone frame for effortless live demo & screenshots) -->
+  <div class="presenter-bar" aria-label="Demo Presenter Controls">
+    <div class="presenter-title">
+      <span>AI4SDGs LaunchPad @ AIT</span>
+      <span class="presenter-pill">Pitch Demo Controls</span>
+    </div>
+    <div class="presenter-controls">
+      <button class="p-btn" onclick="goScreen('welcome')">1. Welcome</button>
+      <button class="p-btn" onclick="goScreen('setup')">2. Setup</button>
+      <button class="p-btn" onclick="goScreen('today')">3. Today</button>
+      <button class="p-btn" onclick="goScreen('chat')">4. Ask AI</button>
+      <button class="p-btn" onclick="goScreen('weekly')">5. Weekly</button>
+      <button class="p-btn" onclick="goScreen('partner')">6. Partner</button>
+      <button class="p-btn p-btn-orange" onclick="openApiModal()">Gemini API</button>
+      <button class="p-btn" onclick="toggleScreenshotMode()">Clean Screenshot</button>
+    </div>
+  </div>
+
+  <button class="restore-bar-btn" onclick="toggleScreenshotMode()">Show Demo Controls</button>
+
+  <!-- 390px Mobile Phone Frame -->
+  <div class="phone-frame">
+    <div class="phone-screen" id="phoneScreen">
+
+      <!-- Simulated Mobile Status Bar -->
+      <div class="phone-status">
+        <span>09:41</span>
+        <div class="notch-pill"></div>
+        <span>5G 94%</span>
+      </div>
+
+      <!-- Persistent App Header + Language Toggle + Required Mockup Badge -->
+      <header class="app-header">
+        <div class="header-row">
+          <button class="brand" onclick="goScreen('welcome')" title="RiderShield Home">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-name">RiderShield</div>
+              <div class="brand-sub" data-i18n="brandSub">เพื่อนคู่คิดไรเดอร์</div>
+            </div>
+          </button>
+
+          <div class="lang-toggle" role="group" aria-label="Language toggle">
+            <button class="lang-btn active" id="langThBtn" onclick="setLang('th')">ไทย</button>
+            <button class="lang-btn" id="langEnBtn" onclick="setLang('en')">English</button>
+          </div>
+        </div>
+
+        <div class="mockup-badge-row">
+          <div class="mockup-badge">
+            <span class="mockup-dot"></span>
+            <span>Concept mockup – sample data</span>
+          </div>
+          <button class="intro-shortcut" onclick="goScreen('welcome')" data-i18n="privacyLink">ความเป็นส่วนตัว</button>
+        </div>
+      </header>
+
+      <!-- Scrollable Screen Area -->
+      <main class="screen-body" id="screenBody">
+
+        <!-- SCREEN 1: WELCOME & CONSENT -->
+        <section class="screen active" id="screen-welcome" aria-label="Welcome and consent">
+          <div class="card card-navy hero-box">
+            <div class="hero-emblem" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M12 8v4"/>
+                <path d="M12 16h.01"/>
+              </svg>
+            </div>
+            <h1 style="color:#fff; font-size:22px; font-weight:800; margin-bottom:6px;" data-i18n="welcomeTitle">
+              ขี่ปลอดภัย ไม่ฝืนร่างกาย
+            </h1>
+            <p style="margin:0; font-size:16px; color:#D8F3F0;" data-i18n="welcomeDesc">
+              ผู้ช่วย AI เตือนภัยความร้อน ฝุ่น PM2.5 และน้ำท่วมฉับพลัน สำหรับไรเดอร์ในกรุงเทพฯ และปทุมธานี
+            </p>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:18px; font-weight:800; margin-bottom:8px;" data-i18n="privacyHeading">
+              สัญญาเรื่องความเป็นส่วนตัว (เข้าใจง่าย)
+            </h2>
+
+            <div class="privacy-item">
+              <div class="privacy-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <strong data-i18n="p1Title">เลือกใช้งานด้วยความสมัครใจ (Opt-in)</strong>
+                <div style="color:var(--muted); font-size:16px;" data-i18n="p1Desc">คุณเลือกเปิดหรือปิดข้อมูลได้ตลอดเวลา</div>
+              </div>
+            </div>
+
+            <div class="privacy-item">
+              <div class="privacy-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div>
+                <strong data-i18n="p2Title">เก็บข้อมูลเท่าที่จำเป็น</strong>
+                <div style="color:var(--muted); font-size:16px;" data-i18n="p2Desc">ใช้เฉพาะพื้นที่ทำงานและช่วงเวลาเพื่อเตือนภัย</div>
+              </div>
+            </div>
+
+            <div class="privacy-item">
+              <div class="privacy-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+              </div>
+              <div>
+                <strong data-i18n="p3Title">ไม่ส่งข้อมูลให้แพลตฟอร์ม</strong>
+                <div style="color:var(--muted); font-size:16px;" data-i18n="p3Desc">ไม่มีการแชร์ข้อมูลสุขภาพหรือการพักของคุณให้บริษัทขนส่งหากไม่อนุญาต</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:18px; font-weight:800; margin-bottom:4px;" data-i18n="consentHeading">การยินยอม</h2>
+
+            <div class="toggle-row">
+              <div>
+                <div style="font-weight:700;" data-i18n="c1Title">รับคำแนะนำสภาพอากาศและสุขภาพ</div>
+                <div style="font-size:16px; color:var(--muted);" data-i18n="c1Desc">จำเป็นสำหรับฟีเจอร์เตือนภัยประจำวัน</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="consentCore" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <div style="font-weight:700;" data-i18n="c2Title">ร่วมส่งข้อมูลภาพรวมแบบไม่ระบุตัวตน</div>
+                <div style="font-size:16px; color:var(--muted);" data-i18n="c2Desc">ไม่บังคับ – ช่วยสมาคมไรเดอร์ปรับปรุงจุดพัก</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="consentAnon" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="inline-alert" id="consentAlert" data-i18n="consentError">
+            กรุณาเปิดรับคำแนะนำสภาพอากาศก่อนเริ่มใช้งาน
+          </div>
+
+          <button class="btn btn-primary" onclick="startApp()">
+            <span data-i18n="startBtn">เริ่มต้นใช้งาน</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </section>
+
+        <!-- SCREEN 2: SETUP -->
+        <section class="screen" id="screen-setup" aria-label="Rider setup">
+          <h1 class="screen-title" data-i18n="setupTitle">ตั้งค่าข้อมูลไรเดอร์</h1>
+          <p class="screen-subtitle" data-i18n="setupSub">ปรับคำแนะนำให้เหมาะกับโซนและเวลาวิ่งงานของคุณ</p>
+
+          <div class="card">
+            <div class="field-label">
+              <span data-i18n="zoneLabel">พื้นที่วิ่งงานหลัก (โครงการนำร่อง)</span>
+            </div>
+            <select class="select-box" id="setupZone" onchange="updateProfile()">
+              <option value="Bangkok">กรุงเทพมหานคร (Bangkok)</option>
+              <option value="Pathum Thani">ปทุมธานี (Pathum Thani)</option>
+            </select>
+          </div>
+
+          <div class="card">
+            <div class="field-label">
+              <span data-i18n="hoursLabel">ช่วงเวลาวิ่งงานปกติ</span>
+            </div>
+            <div class="chip-grid" id="hoursChips">
+              <button type="button" class="choice-chip selected" data-hour="08:00 - 17:00" onclick="selectHours(this)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
+                <span data-i18n="shiftDay">กลางวัน 08:00–17:00</span>
+              </button>
+              <button type="button" class="choice-chip" data-hour="11:00 - 20:00" onclick="selectHours(this)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="shiftSplit">บ่าย–ค่ำ 11:00–20:00</span>
+              </button>
+              <button type="button" class="choice-chip" data-hour="17:00 - 22:00" onclick="selectHours(this)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span data-i18n="shiftEvening">เย็น–ค่ำ 17:00–22:00</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="field-label">
+              <span data-i18n="healthLabel">หมายเหตุด้านสุขภาพ</span>
+              <span class="optional-tag" data-i18n="optionalTag">ไม่บังคับ (Optional)</span>
+            </div>
+            <p style="margin:0 0 10px; font-size:16px; color:var(--muted);" data-i18n="healthHint">
+              เลือกเพื่อให้ระบบช่วยเตือนเร็วขึ้น (ไม่ถือเป็นการวินิจฉัยโรค)
+            </p>
+            <div class="chip-grid" id="healthChips">
+              <button type="button" class="choice-chip" data-health="asthma" onclick="toggleHealth(this)">
+                <span data-i18n="hAsthma">หอบหืด / ไวต่อฝุ่น</span>
+              </button>
+              <button type="button" class="choice-chip" data-health="heat" onclick="toggleHealth(this)">
+                <span data-i18n="hHeat">แพ้ความร้อน / หน้ามืดง่าย</span>
+              </button>
+              <button type="button" class="choice-chip" data-health="allergy" onclick="toggleHealth(this)">
+                <span data-i18n="hAllergy">ภูมิแพ้ / ระคายเคืองตา</span>
+              </button>
+            </div>
+            <input type="text" class="input-box" id="healthCustom" style="margin-top:10px;" placeholder="อื่นๆ (ไม่บังคับ)..." oninput="updateProfile()" />
+          </div>
+
+          <button class="btn btn-primary" onclick="saveSetupAndGo()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+            <span data-i18n="saveSetupBtn">บันทึกและดูความเสี่ยงวันนี้</span>
+          </button>
+        </section>
+
+        <!-- SCREEN 3: TODAY'S RISK -->
+        <section class="screen" id="screen-today" aria-label="Today's risk">
+          <!-- Risk Scenario Switcher (Low / Medium / High) -->
+          <div class="scenario-bar" role="group" aria-label="Risk Scenario Switch">
+            <button class="scenario-btn" id="scen-low" onclick="setScenario('low')">
+              <span class="dot dot-green"></span> <span data-i18n="lvlLow">เสี่ยงต่ำ</span>
+            </button>
+            <button class="scenario-btn active" id="scen-medium" onclick="setScenario('medium')">
+              <span class="dot dot-amber"></span> <span data-i18n="lvlMed">ปานกลาง</span>
+            </button>
+            <button class="scenario-btn" id="scen-high" onclick="setScenario('high')">
+              <span class="dot dot-red"></span> <span data-i18n="lvlHigh">เสี่ยงสูง</span>
+            </button>
+          </div>
+
+          <!-- Rider Zone & Shift Strip -->
+          <div class="rider-context-strip">
+            <div>
+              <div style="font-size:14px; color:#BDE9E4; font-weight:600;" data-i18n="activeZoneLabel">โซนของคุณ (ข้อมูลตัวอย่าง)</div>
+              <div style="font-size:17px; font-weight:800;" id="todayZoneDisplay">กรุงเทพมหานคร • 08:00 - 17:00</div>
+            </div>
+            <button onclick="goScreen('setup')" style="background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:10px; padding:6px 10px; font-size:14px; font-weight:700; cursor:pointer;" data-i18n="editBtn">แก้ไข</button>
+          </div>
+
+          <!-- Listen (Voice Advice) Button -->
+          <div style="margin-bottom:14px;">
+            <button class="btn btn-orange" id="listenBtn" onclick="toggleSpeakAdvice()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span id="listenBtnText" data-i18n="listenBtn">ฟังเสียงคำแนะนำวันนี้</span>
+            </button>
+            <div class="voice-caption" id="voiceCaption"></div>
+          </div>
+
+          <!-- 3 Traffic-Light Risk Cards (Heat, PM2.5, Rain/Flood) -->
+          <div id="riskCardsContainer"></div>
+
+          <!-- Best Time to Ride Today Timeline -->
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <h2 style="font-size:18px; font-weight:800;" data-i18n="bestTimeTitle">ช่วงเวลาปลอดภัยในการวิ่งงานวันนี้</h2>
+            </div>
+            <p style="margin:4px 0 0; font-size:16px; color:var(--muted);" id="bestTimeSummary"></p>
+
+            <div class="timeline-slots" id="timelineSlots"></div>
+
+            <div class="timeline-legend">
+              <span class="legend-item"><span class="dot dot-green"></span> <span data-i18n="legSafe">เหมาะสม</span></span>
+              <span class="legend-item"><span class="dot dot-amber"></span> <span data-i18n="legCaution">พักถี่ขึ้น</span></span>
+              <span class="legend-item"><span class="dot dot-red"></span> <span data-i18n="legAvoid">ควรเลี่ยง/พัก</span></span>
+            </div>
+          </div>
+
+          <!-- Daily Safety Tip (Never suggests working longer) -->
+          <div class="card" style="background:var(--teal-soft); border-color:#9EE0D8;">
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:36px; height:36px; border-radius:10px; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:800; color:var(--navy); font-size:17px;" data-i18n="dailyTipTitle">ทิปความปลอดภัยวันนี้</div>
+                <p style="margin:4px 0 0; font-size:16px; color:#0B4F48;" id="dailyTipText"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 4: ASK RIDERSHIELD (CHAT) -->
+        <section class="screen" id="screen-chat" aria-label="Ask RiderShield">
+          <div class="chat-wrap">
+            <div>
+              <h1 class="screen-title" data-i18n="chatTitle">ถาม RiderShield</h1>
+              <p class="screen-subtitle" style="margin-bottom:8px;" data-i18n="chatSub">
+                คำแนะนำความปลอดภัยเบื้องต้น (ไม่ใช่การวินิจฉัยโรค)
+              </p>
+            </div>
+
+            <div class="chat-status-strip">
+              <span id="aiModeBadge">Mode: Sample Fallback</span>
+              <button onclick="openApiModal()" style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:4px 10px; font-size:13px; font-weight:700; color:var(--navy); cursor:pointer;" data-i18n="apiBtn">ตั้งค่า Gemini</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <!-- Quick Reply Chips -->
+            <div class="quick-chips" id="quickChips"></div>
+
+            <!-- Input + Voice Input -->
+            <div class="chat-input-bar">
+              <button class="icon-btn mic-btn" id="micBtn" onclick="triggerVoiceInput()" title="Voice input" aria-label="Voice input">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </button>
+              <input type="text" id="chatInput" placeholder="พิมพ์คำถาม หรือกดไมค์..." onkeydown="if(event.key==='Enter') sendChat()" />
+              <button class="icon-btn send-btn" onclick="sendChat()" title="Send" aria-label="Send message">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 5: WEEKLY SUMMARY -->
+        <section class="screen" id="screen-weekly" aria-label="Weekly summary">
+          <h1 class="screen-title" data-i18n="weeklyTitle">สรุปรายสัปดาห์ของคุณ</h1>
+          <p class="screen-subtitle" data-i18n="weeklySub">ติดตามการพักดูแลสุขภาพและวันเสี่ยงสูง (ข้อมูลตัวอย่าง)</p>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div style="font-size:15px; font-weight:700; color:var(--muted);" data-i18n="highRiskDaysLbl">วันเสี่ยงสูงสัปดาห์นี้</div>
+              <div class="stat-num">3 <span style="font-size:16px; font-weight:600;" data-i18n="daysUnit">วัน</span></div>
+              <span class="stat-sample" data-i18n="sampleLbl">ข้อมูลตัวอย่าง (Sample)</span>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:15px; font-weight:700; color:var(--muted);" data-i18n="breaksTakenLbl">จำนวนครั้งที่พัก</div>
+              <div class="stat-num" style="color:var(--teal);">11 <span style="font-size:16px; font-weight:600;" data-i18n="timesUnit">ครั้ง</span></div>
+              <span class="stat-sample" data-i18n="sampleLbl">ข้อมูลตัวอย่าง (Sample)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <h2 style="font-size:18px; font-weight:800;" data-i18n="weeklyChartTitle">กราฟการพักและระดับความเสี่ยง</h2>
+              <span class="stat-sample">Sample</span>
+            </div>
+
+            <div class="chart-box" id="weeklyChart"></div>
+
+            <div class="timeline-legend">
+              <span class="legend-item"><span style="width:12px; height:12px; border-radius:3px; background:var(--teal); display:inline-block;"></span> <span data-i18n="legBreaks">จำนวนครั้งที่พัก</span></span>
+              <span class="legend-item"><span class="dot dot-red"></span> <span data-i18n="legHighRisk">วันเสี่ยงสูง</span></span>
+              <span class="legend-item"><span class="dot dot-amber"></span> <span data-i18n="legMedRisk">วันเสี่ยงกลาง</span></span>
+            </div>
+          </div>
+
+          <!-- Feedback Prompt -->
+          <div class="card">
+            <h2 style="font-size:18px; font-weight:800; margin-bottom:10px;" data-i18n="fbTitle">คำแนะนำสัปดาห์นี้มีประโยชน์ไหม?</h2>
+            <div class="thumb-row">
+              <button class="thumb-btn" id="thumbUp" onclick="setThumb('up')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                <span data-i18n="helpfulYes">มีประโยชน์</span>
+              </button>
+              <button class="thumb-btn" id="thumbDown" onclick="setThumb('down')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>
+                <span data-i18n="helpfulNo">ควรปรับปรุง</span>
+              </button>
+            </div>
+            <textarea class="input-box" id="feedbackText" rows="2" style="min-height:68px; resize:none;" placeholder="ข้อเสนอแนะสั้นๆ..."></textarea>
+            <button class="btn btn-primary" style="margin-top:10px;" onclick="submitFeedback()" data-i18n="fbSubmit">ส่งความคิดเห็น</button>
+            <div id="feedbackSaved" style="display:none; margin-top:10px; padding:10px; border-radius:10px; background:var(--green-bg); color:var(--green-text); font-weight:700;"></div>
+          </div>
+        </section>
+
+        <!-- SCREEN 6: PARTNER VIEW -->
+        <section class="screen" id="screen-partner" aria-label="Partner dashboard">
+          <h1 class="screen-title" data-i18n="partnerTitle">มุมมองพาร์ทเนอร์ / สมาคม</h1>
+          <p class="screen-subtitle" data-i18n="partnerSub">แดชบอร์ดภาพรวมเพื่อสนับสนุนความปลอดภัยไรเดอร์</p>
+
+          <div class="anon-banner">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span data-i18n="anonNotice">ข้อมูลรวมแบบไม่ระบุตัวตนเท่านั้น (Aggregated and anonymised only)</span>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div style="font-size:15px; font-weight:700; color:var(--muted);" data-i18n="activeRidersLbl">ไรเดอร์ที่ใช้งาน</div>
+              <div class="stat-num">142</div>
+              <span class="stat-sample" data-i18n="sampleLbl">ข้อมูลตัวอย่าง (Sample)</span>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:15px; font-weight:700; color:var(--muted);" data-i18n="helpScoreLbl">คะแนนความพึงพอใจ</div>
+              <div class="stat-num" style="color:var(--teal);">88%</div>
+              <span class="stat-sample" data-i18n="sampleLbl">ข้อมูลตัวอย่าง (Sample)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <h2 style="font-size:18px; font-weight:800;" data-i18n="areaRiskTitle">ระดับความเสี่ยงเฉลี่ยรายพื้นที่</h2>
+              <span class="stat-sample">Sample</span>
+            </div>
+
+            <div class="zone-row">
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; font-weight:700;">
+                  <span data-i18n="bkkZone">กรุงเทพฯ (โซนนำร่อง)</span>
+                  <span style="color:var(--red-text);" data-i18n="riskHighTxt">สูง (PM2.5 & ร้อน)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:78%; background:#EF4444;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="zone-row">
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; font-weight:700;">
+                  <span data-i18n="ptZone">ปทุมธานี (โซนนำร่อง)</span>
+                  <span style="color:var(--amber-text);" data-i18n="riskMedTxt">ปานกลาง (ร้อน & ฝน)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:54%; background:#F59E0B;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <h2 style="font-size:18px; font-weight:800;" data-i18n="partnerInsightsTitle">แนวโน้มการดูแลสุขภาพ (ข้อมูลตัวอย่าง)</h2>
+              <span class="stat-sample">Sample</span>
+            </div>
+            <p style="margin:0 0 8px; font-size:16px; color:var(--muted);" data-i18n="partnerInsightsDesc">
+              ข้อมูลรวมเพื่อช่วยวางแผนจุดบริการน้ำดื่ม หน้ากาก N95 และจุดพักหลบฝน
+            </p>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:16px;">
+              <div style="display:flex; justify-content:space-between; padding:8px 12px; background:#F8FAFC; border-radius:10px;">
+                <span data-i18n="insight1">ช่วงเสี่ยงสูงสุด (12:00–15:00)</span>
+                <strong>41% (Sample)</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:8px 12px; background:#F8FAFC; border-radius:10px;">
+                <span data-i18n="insight2">อัตราการกดพักตามคำแนะนำ</span>
+                <strong style="color:var(--teal);">64% (Sample)</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Bottom Tab Navigation -->
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-btn active" id="nav-today" onclick="goScreen('today')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span data-i18n="tabToday">วันนี้</span>
+        </button>
+
+        <button class="nav-btn" id="nav-chat" onclick="goScreen('chat')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="tabChat">ถาม AI</span>
+        </button>
+
+        <button class="nav-btn" id="nav-weekly" onclick="goScreen('weekly')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span data-i18n="tabWeekly">สรุป</span>
+        </button>
+
+        <button class="nav-btn" id="nav-partner" onclick="goScreen('partner')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-i18n="tabPartner">พาร์ทเนอร์</span>
+        </button>
+
+        <button class="nav-btn" id="nav-setup" onclick="goScreen('setup')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="tabSetup">ตั้งค่า</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- Gemini API Key Modal -->
+<div class="modal-backdrop" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+  <div class="modal-card">
+    <h2 id="apiModalTitle" style="font-size:20px; font-weight:800; margin-bottom:6px;">Gemini API Setup (Optional)</h2>
+    <p style="margin:0 0 12px; font-size:16px; color:var(--muted);">
+      Paste a Google Gemini API key to enable live AI responses in the chat. Your key is stored only in this browser's localStorage. Leave blank to use built-in sample responses.
+    </p>
+    <input type="password" id="geminiKeyInput" class="input-box" placeholder="AIza..." />
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-outline" style="flex:1;" onclick="closeApiModal()">Cancel</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="saveApiKey()">Save Key</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================
+  // STATE & HARD-CODED SAMPLE DATA
+  // =========================================================
+  const state = {
+    lang: 'th',
+    currentScreen: 'welcome',
+    scenario: 'medium', // 'low' | 'medium' | 'high'
+    zone: 'Bangkok',
+    hours: '08:00 - 17:00',
+    healthNotes: [],
+    customHealth: '',
+    speaking: false,
+    feedbackThumb: null,
+    chatHistory: [],
+    geminiKey: localStorage.getItem('ridershield_gemini_key') || ''
+  };
+
+  // Bilingual UI Dictionary
+  const i18n = {
+    th: {
+      brandSub: 'เพื่อนคู่คิดไรเดอร์',
+      privacyLink: 'ความเป็นส่วนตัว',
+      welcomeTitle: 'ขี่ปลอดภัย ไม่ฝืนร่างกาย',
+      welcomeDesc: 'ผู้ช่วย AI เตือนภัยความร้อน ฝุ่น PM2.5 และน้ำท่วมฉับพลัน สำหรับไรเดอร์ในกรุงเทพฯ และปทุมธานี',
+      privacyHeading: 'สัญญาเรื่องความเป็นส่วนตัว (เข้าใจง่าย)',
+      p1Title: 'เลือกใช้งานด้วยความสมัครใจ (Opt-in)',
+      p1Desc: 'คุณเลือกเปิดหรือปิดข้อมูลได้ตลอดเวลา',
+      p2Title: 'เก็บข้อมูลเท่าที่จำเป็น',
+      p2Desc: 'ใช้เฉพาะพื้นที่ทำงานและช่วงเวลาเพื่อเตือนภัย',
+      p3Title: 'ไม่ส่งข้อมูลให้แพลตฟอร์ม',
+      p3Desc: 'ไม่มีการแชร์ข้อมูลสุขภาพหรือการพักของคุณให้บริษัทขนส่งหากไม่อนุญาต',
+      consentHeading: 'การยินยอม',
+      c1Title: 'รับคำแนะนำสภาพอากาศและสุขภาพ',
+      c1Desc: 'จำเป็นสำหรับฟีเจอร์เตือนภัยประจำวัน',
+      c2Title: 'ร่วมส่งข้อมูลภาพรวมแบบไม่ระบุตัวตน',
+      c2Desc: 'ไม่บังคับ – ช่วยสมาคมไรเดอร์ปรับปรุงจุดพัก',
+      consentError: 'กรุณาเปิดรับคำแนะนำสภาพอากาศก่อนเริ่มใช้งาน',
+      startBtn: 'เริ่มต้นใช้งาน',
+      setupTitle: 'ตั้งค่าข้อมูลไรเดอร์',
+      setupSub: 'ปรับคำแนะนำให้เหมาะกับโซนและเวลาวิ่งงานของคุณ',
+      zoneLabel: 'พื้นที่วิ่งงานหลัก (โครงการนำร่อง)',
+      hoursLabel: 'ช่วงเวลาวิ่งงานปกติ',
+      shiftDay: 'กลางวัน 08:00–17:00',
+      shiftSplit: 'บ่าย–ค่ำ 11:00–20:00',
+      shiftEvening: 'เย็น–ค่ำ 17:00–22:00',
+      healthLabel: 'หมายเหตุด้านสุขภาพ',
+      optionalTag: 'ไม่บังคับ (Optional)',
+      healthHint: 'เลือกเพื่อให้ระบบช่วยเตือนเร็วขึ้น (ไม่ถือเป็นการวินิจฉัยโรค)',
+      hAsthma: 'หอบหืด / ไวต่อฝุ่น',
+      hHeat: 'แพ้ความร้อน / หน้ามืดง่าย',
+      hAllergy: 'ภูมิแพ้ / ระคายเคืองตา',
+      saveSetupBtn: 'บันทึกและดูความเสี่ยงวันนี้',
+      lvlLow: 'เสี่ยงต่ำ',
+      lvlMed: 'ปานกลาง',
+      lvlHigh: 'เสี่ยงสูง',
+      activeZoneLabel: 'โซนของคุณ (ข้อมูลตัวอย่าง)',
+      editBtn: 'แก้ไข',
+      listenBtn: 'ฟังเสียงคำแนะนำวันนี้',
+      stopListenBtn: 'หยุดเสียง',
+      bestTimeTitle: 'ช่วงเวลาปลอดภัยในการวิ่งงานวันนี้',
+      legSafe: 'เหมาะสม',
+      legCaution: 'พักถี่ขึ้น',
+      legAvoid: 'ควรเลี่ยง/พัก',
+      dailyTipTitle: 'ทิปความปลอดภัยวันนี้',
+      chatTitle: 'ถาม RiderShield',
+      chatSub: 'คำแนะนำความปลอดภัยเบื้องต้น (ไม่ใช่การวินิจฉัยโรค)',
+      apiBtn: 'ตั้งค่า Gemini',
+      weeklyTitle: 'สรุปรายสัปดาห์ของคุณ',
+      weeklySub: 'ติดตามการพักดูแลสุขภาพและวันเสี่ยงสูง (ข้อมูลตัวอย่าง)',
+      highRiskDaysLbl: 'วันเสี่ยงสูงสัปดาห์นี้',
+      breaksTakenLbl: 'จำนวนครั้งที่พัก',
+      daysUnit: 'วัน',
+      timesUnit: 'ครั้ง',
+      sampleLbl: 'ข้อมูลตัวอย่าง (Sample)',
+      weeklyChartTitle: 'กราฟการพักและระดับความเสี่ยง',
+      legBreaks: 'จำนวนครั้งที่พัก',
+      legHighRisk: 'วันเสี่ยงสูง',
+      legMedRisk: 'วันเสี่ยงกลาง',
+      fbTitle: 'คำแนะนำสัปดาห์นี้มีประโยชน์ไหม?',
+      helpfulYes: 'มีประโยชน์',
+      helpfulNo: 'ควรปรับปรุง',
+      fbSubmit: 'ส่งความคิดเห็น',
+      partnerTitle: 'มุมมองพาร์ทเนอร์ / สมาคม',
+      partnerSub: 'แดชบอร์ดภาพรวมเพื่อสนับสนุนความปลอดภัยไรเดอร์',
+      anonNotice: 'ข้อมูลรวมแบบไม่ระบุตัวตนเท่านั้น (Aggregated and anonymised only)',
+      activeRidersLbl: 'ไรเดอร์ที่ใช้งาน',
+      helpScoreLbl: 'คะแนนความพึงพอใจ',
+      areaRiskTitle: 'ระดับความเสี่ยงเฉลี่ยรายพื้นที่',
+      bkkZone: 'กรุงเทพฯ (โซนนำร่อง)',
+      ptZone: 'ปทุมธานี (โซนนำร่อง)',
+      riskHighTxt: 'สูง (PM2.5 & ร้อน)',
+      riskMedTxt: 'ปานกลาง (ร้อน & ฝน)',
+      partnerInsightsTitle: 'แนวโน้มการดูแลสุขภาพ (ข้อมูลตัวอย่าง)',
+      partnerInsightsDesc: 'ข้อมูลรวมเพื่อช่วยวางแผนจุดบริการน้ำดื่ม หน้ากาก N95 และจุดพักหลบฝน',
+      insight1: 'ช่วงเสี่ยงสูงสุด (12:00–15:00)',
+      insight2: 'อัตราการกดพักตามคำแนะนำ',
+      tabToday: 'วันนี้',
+      tabChat: 'ถาม AI',
+      tabWeekly: 'สรุป',
+      tabPartner: 'พาร์ทเนอร์',
+      tabSetup: 'ตั้งค่า'
+    },
+    en: {
+      brandSub: 'AI Climate Buddy',
+      privacyLink: 'Privacy',
+      welcomeTitle: 'Ride Safe, Protect Your Health',
+      welcomeDesc: 'Voice-friendly AI guidance for heat, PM2.5 smoke, and flash-flood risks for riders in Bangkok & Pathum Thani.',
+      privacyHeading: 'Plain-Language Privacy Promise',
+      p1Title: '100% Opt-in',
+      p1Desc: 'You control what you share and can turn toggles off anytime.',
+      p2Title: 'Minimal Data Only',
+      p2Desc: 'Only your general work zone and shift hours are used for alerts.',
+      p3Title: 'No Platform Sharing',
+      p3Desc: 'Never shared with delivery platforms without your explicit consent.',
+      consentHeading: 'Your Consent',
+      c1Title: 'Receive daily weather & health guidance',
+      c1Desc: 'Required for daily risk alerts',
+      c2Title: 'Share anonymous area safety insights',
+      c2Desc: 'Optional – helps rider associations plan rest hubs',
+      consentError: 'Please turn on daily guidance consent to start.',
+      startBtn: 'Start',
+      setupTitle: 'Rider Setup',
+      setupSub: 'Tailor alerts to your usual work zone and hours',
+      zoneLabel: 'Primary Work Zone (Pilot Area)',
+      hoursLabel: 'Usual Work Hours',
+      shiftDay: 'Day 08:00–17:00',
+      shiftSplit: 'Mid–Eve 11:00–20:00',
+      shiftEvening: 'Evening 17:00–22:00',
+      healthLabel: 'Health Notes',
+      optionalTag: 'Optional',
+      healthHint: 'Optional sensitivity reminders (not a medical diagnosis)',
+      hAsthma: 'Asthma / Dust sensitive',
+      hHeat: 'Heat sensitivity',
+      hAllergy: 'Allergy / Eye irritation',
+      saveSetupBtn: 'Save & View Today\'s Risk',
+      lvlLow: 'Low',
+      lvlMed: 'Medium',
+      lvlHigh: 'High',
+      activeZoneLabel: 'Your Zone (Sample Data)',
+      editBtn: 'Edit',
+      listenBtn: 'Listen to Today\'s Advice',
+      stopListenBtn: 'Stop Audio',
+      bestTimeTitle: 'Best Time to Ride Today',
+      legSafe: 'Safer',
+      legCaution: 'Extra breaks',
+      legAvoid: 'Rest / Avoid',
+      dailyTipTitle: 'Daily Safety Tip',
+      chatTitle: 'Ask RiderShield',
+      chatSub: 'General safety guidance only – not a medical diagnosis',
+      apiBtn: 'Gemini Key',
+      weeklyTitle: 'Your Weekly Summary',
+      weeklySub: 'Protective breaks taken & high-risk days (Sample data)',
+      highRiskDaysLbl: 'High-risk days',
+      breaksTakenLbl: 'Breaks taken',
+      daysUnit: 'days',
+      timesUnit: 'breaks',
+      sampleLbl: 'Sample data',
+      weeklyChartTitle: 'Breaks Taken & Risk Days',
+      legBreaks: 'Breaks taken',
+      legHighRisk: 'High-risk day',
+      legMedRisk: 'Medium-risk day',
+      fbTitle: 'Was this advice helpful?',
+      helpfulYes: 'Helpful',
+      helpfulNo: 'Needs work',
+      fbSubmit: 'Send Feedback',
+      partnerTitle: 'Partner / Association View',
+      partnerSub: 'Anonymised area overview to support rider welfare',
+      anonNotice: 'Aggregated and anonymised only',
+      activeRidersLbl: 'Active riders',
+      helpScoreLbl: 'Advice helpfulness',
+      areaRiskTitle: 'Average Risk Level by Area',
+      bkkZone: 'Bangkok (Pilot)',
+      ptZone: 'Pathum Thani (Pilot)',
+      riskHighTxt: 'High (PM2.5 & Heat)',
+      riskMedTxt: 'Medium (Heat & Rain)',
+      partnerInsightsTitle: 'Safety Insights (Sample)',
+      partnerInsightsDesc: 'Helps associations plan shaded water stations, N95 kits & rain shelters.',
+      insight1: 'Peak hazard window (12:00–15:00)',
+      insight2: 'Recommended break adherence',
+      tabToday: 'Today',
+      tabChat: 'Ask AI',
+      tabWeekly: 'Weekly',
+      tabPartner: 'Partner',
+      tabSetup: 'Setup'
+    }
+  };
+
+  // Sample Risk Scenarios (Low / Medium / High)
+  const riskScenarios = {
+    low: {
+      heat: {
+        level: 'green',
+        label: { th: 'ต่ำ', en: 'Low' },
+        metric: { th: 'รู้สึกเหมือน 31°C (ตัวอย่าง)', en: 'Feels like 31°C (Sample)' },
+        advice: { th: 'อากาศสบาย ดื่มน้ำทุก 1 ชั่วโมงเพื่อความสดชื่น', en: 'Comfortable warmth. Sip water hourly to stay fresh.' }
+      },
+      pm25: {
+        level: 'green',
+        label: { th: 'ต่ำ', en: 'Low' },
+        metric: { th: 'PM2.5: 22 µg/m³ (ตัวอย่าง)', en: 'PM2.5: 22 µg/m³ (Sample)' },
+        advice: { th: 'คุณภาพอากาศดี ขี่ได้ปกติโดยไม่ต้องกังวลฝุ่น', en: 'Air quality is good for regular outdoor riding.' }
+      },
+      flood: {
+        level: 'green',
+        label: { th: 'ต่ำ', en: 'Low' },
+        metric: { th: 'โอกาสฝน 10% (ตัวอย่าง)', en: '10% rain chance (Sample)' },
+        advice: { th: 'ถนนแห้ง ทัศนวิสัยดี เช็กเบรกตามปกติ', en: 'Dry roads expected. Ride safely at normal pace.' }
+      },
+      timeline: ['green', 'green', 'green', 'amber', 'green', 'green', 'green'],
+      bestText: {
+        th: 'วิ่งงานได้เกือบตลอดวัน พักสั้นๆ ช่วงบ่ายโมง',
+        en: 'Good conditions most of the day; take a short midday rest.'
+      },
+      tip: {
+        th: 'พกขวดน้ำติดรถไว้เสมอ แม้แดดไม่จัดก็ยังเสียเหงื่อได้',
+        en: 'Keep a water bottle on your bike—even mild days cause fluid loss.'
+      }
+    },
+    medium: {
+      heat: {
+        level: 'amber',
+        label: { th: 'ปานกลาง', en: 'Medium' },
+        metric: { th: 'รู้สึกเหมือน 39°C (ตัวอย่าง)', en: 'Feels like 39°C (Sample)' },
+        advice: { th: 'พักเข้าที่ร่ม 10 นาทีทุกชั่วโมง ช่วง 12:00–15:00 น.', en: 'Take a 10-min shade break every hour between 12:00–15:00.' }
+      },
+      pm25: {
+        level: 'amber',
+        label: { th: 'ปานกลาง', en: 'Medium' },
+        metric: { th: 'PM2.5: 48 µg/m³ (ตัวอย่าง)', en: 'PM2.5: 48 µg/m³ (Sample)' },
+        advice: { th: 'ฝุ่นเริ่มสูง สวมหน้ากากป้องกันฝุ่นเมื่อจอดรอรับอาหาร', en: 'Moderate dust—wear a well-fitted mask along busy roads.' }
+      },
+      flood: {
+        level: 'green',
+        label: { th: 'ต่ำ', en: 'Low' },
+        metric: { th: 'ฝนเล็กน้อยช่วงเย็น 25% (ตัวอย่าง)', en: '25% evening shower chance (Sample)' },
+        advice: { th: 'เตรียมเสื้อกันฝนติดกล่อง เผื่อฝนโปรยช่วงเย็น', en: 'Pack a raincoat for light evening showers.' }
+      },
+      timeline: ['green', 'green', 'amber', 'amber', 'amber', 'green', 'green'],
+      bestText: {
+        th: 'ช่วงเช้า 07:00–11:00 และหลัง 17:00 ปลอดภัยที่สุด ควรพักช่วงเที่ยงถึงบ่ายสาม',
+        en: 'Safest windows: 07:00–11:00 & after 17:00. Rest frequently midday.'
+      },
+      tip: {
+        th: 'อย่ารับงานซ้อนช่วงบ่ายแก่ๆ หากเริ่มกระหายน้ำหรือปวดหัวให้จอดพักทันที',
+        en: 'Skip back-to-back midday trips if tired; pull into shade as soon as you feel thirsty or headachy.'
+      }
+    },
+    high: {
+      heat: {
+        level: 'red',
+        label: { th: 'เสี่ยงสูง', en: 'High' },
+        metric: { th: 'รู้สึกเหมือน 44°C (ตัวอย่าง)', en: 'Feels like 44°C (Sample)' },
+        advice: { th: 'อันตรายฮีทสโตรก! งดวิ่งงานตากแดดช่วง 11:30–15:30 และดื่มน้ำเกลือแร่', en: 'Heatstroke risk! Pause outdoor riding 11:30–15:30 and hydrate in shade.' }
+      },
+      pm25: {
+        level: 'red',
+        label: { th: 'เสี่ยงสูง', en: 'High' },
+        metric: { th: 'PM2.5: 88 µg/m³ (ตัวอย่าง)', en: 'PM2.5: 88 µg/m³ (Sample)' },
+        advice: { th: 'ฝุ่นหนัก ควรสวมหน้ากาก N95 และหลีกเลี่ยงถนนใหญ่ที่มีควันรถหนาแน่น', en: 'Heavy smoke—wear an N95 mask and limit time on congested roads.' }
+      },
+      flood: {
+        level: 'red',
+        label: { th: 'เสี่ยงสูง', en: 'High' },
+        metric: { th: 'เตือนฝนตกหนัก & น้ำท่วมขัง (ตัวอย่าง)', en: 'Flash-flood & storm warning (Sample)' },
+        advice: { th: 'ห้ามขี่ลุยน้ำท่วมสูงกว่าครึ่งล้อ จอดรอในปั๊มหรือใต้สะพานที่ปลอดภัย', en: 'Do not ride through deep water; shelter in a safe petrol station or mall.' }
+      },
+      timeline: ['amber', 'amber', 'red', 'red', 'red', 'amber', 'red'],
+      bestText: {
+        th: 'ความเสี่ยงสูงเกือบทั้งวัน ควรหยุดพักในอาคารเมื่อฝนตกหนักหรือแดดจัด',
+        en: 'High risk across midday & evening storm. Pause indoors—safety comes before orders.'
+      },
+      tip: {
+        th: 'สุขภาพและชีวิตสำคัญกว่าค่ารอบ หากมีอาการเวียนหัว แน่นหน้าอก ให้หยุดขี่ทันทีและโทร 1669',
+        en: 'Your life matters more than any delivery fee. Stop immediately if dizzy or chest hurts and call 1669.'
+      }
+    }
+  };
+
+  // Sample Weekly Chart Data
+  const weeklySample = [
+    { dayTh: 'จ', dayEn: 'M', breaks: 1, risk: 'green' },
+    { dayTh: 'อ', dayEn: 'T', breaks: 2, risk: 'amber' },
+    { dayTh: 'พ', dayEn: 'W', breaks: 2, risk: 'red' },
+    { dayTh: 'พฤ', dayEn: 'T', breaks: 1, risk: 'amber' },
+    { dayTh: 'ศ', dayEn: 'F', breaks: 3, risk: 'red' },
+    { dayTh: 'ส', dayEn: 'S', breaks: 1, risk: 'red' },
+    { dayTh: 'อา', dayEn: 'S', breaks: 1, risk: 'green' }
+  ];
+
+  // =========================================================
+  // NAVIGATION & LOCALISATION
+  // =========================================================
+  function goScreen(id) {
+    state.currentScreen = id;
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + id).classList.add('active');
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const navMatch = document.getElementById('nav-' + id);
+    if (navMatch) navMatch.classList.add('active');
+
+    document.getElementById('screenBody').scrollTop = 0;
+
+    if (id === 'today') renderToday();
+    if (id === 'weekly') renderWeekly();
+    if (id === 'chat') updateChatStatus();
+  }
+
+  function setLang(lang) {
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    document.getElementById('langThBtn').classList.toggle('active', lang === 'th');
+    document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (i18n[lang][key]) el.textContent = i18n[lang][key];
+    });
+
+    // Update placeholders
+    document.getElementById('healthCustom').placeholder = lang === 'th' ? 'อื่นๆ (ไม่บังคับ)...' : 'Other notes (optional)...';
+    document.getElementById('chatInput').placeholder = lang === 'th' ? 'พิมพ์คำถาม หรือกดไมค์...' : 'Ask a safety question or tap mic...';
+    document.getElementById('feedbackText').placeholder = lang === 'th' ? 'ข้อเสนอแนะสั้นๆ...' : 'Short feedback (optional)...';
+
+    stopSpeaking();
+    renderToday();
+    renderWeekly();
+    renderQuickChips();
+    if (state.chatHistory.length === 0) initChatWelcome();
+    updateChatStatus();
+  }
+
+  // =========================================================
+  // SCREEN 1 & 2: WELCOME & SETUP
+  // =========================================================
+  function startApp() {
+    const coreConsent = document.getElementById('consentCore').checked;
+    const alertBox = document.getElementById('consentAlert');
+    if (!coreConsent) {
+      alertBox.classList.add('show');
+      return;
+    }
+    alertBox.classList.remove('show');
+    goScreen('setup');
+  }
+
+  function selectHours(btn) {
+    document.querySelectorAll('#hoursChips .choice-chip').forEach(c => c.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.hours = btn.getAttribute('data-hour');
+  }
+
+  function toggleHealth(btn) {
+    btn.classList.toggle('selected');
+    const selected = [];
+    document.querySelectorAll('#healthChips .choice-chip.selected').forEach(c => {
+      selected.push(c.getAttribute('data-health'));
+    });
+    state.healthNotes = selected;
+  }
+
+  function updateProfile() {
+    state.zone = document.getElementById('setupZone').value;
+    state.customHealth = document.getElementById('healthCustom').value.trim();
+  }
+
+  function saveSetupAndGo() {
+    updateProfile();
+    goScreen('today');
+  }
+
+  // =========================================================
+  // SCREEN 3: TODAY'S RISK & VOICE ADVICE
+  // =========================================================
+  function setScenario(level) {
+    state.scenario = level;
+    ['low', 'medium', 'high'].forEach(l => {
+      document.getElementById('scen-' + l).classList.toggle('active', l === level);
+    });
+    stopSpeaking();
+    renderToday();
+  }
+
+  function renderToday() {
+    const lang = state.lang;
+    const data = riskScenarios[state.scenario];
+
+    // Zone display
+    const zoneLabel = state.zone === 'Bangkok'
+      ? (lang === 'th' ? 'กรุงเทพมหานคร' : 'Bangkok')
+      : (lang === 'th' ? 'ปทุมธานี' : 'Pathum Thani');
+    document.getElementById('todayZoneDisplay').textContent = `${zoneLabel} • ${state.hours}`;
+
+    // Build 3 Risk Cards
+    const items = [
+      {
+        key: 'heat',
+        title: lang === 'th' ? 'ความร้อน (Heat)' : 'Heat',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>`,
+        data: data.heat
+      },
+      {
+        key: 'pm25',
+        title: lang === 'th' ? 'ฝุ่นควัน PM2.5' : 'PM2.5 Smoke',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>`,
+        data: data.pm25
+      },
+      {
+        key: 'flood',
+        title: lang === 'th' ? 'ฝน / น้ำท่วมฉับพลัน' : 'Rain / Flash Flood',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/><path d="M8 19v2"/><path d="M8 13v2"/><path d="M16 19v2"/><path d="M16 13v2"/><path d="M12 21v2"/><path d="M12 15v2"/></svg>`,
+        data: data.flood
+      }
+    ];
+
+    const container = document.getElementById('riskCardsContainer');
+    container.innerHTML = items.map(item => {
+      const lvl = item.data.level;
+      return `
+        <div class="risk-card risk-${lvl}">
+          <div class="risk-header">
+            <div class="risk-title-wrap">
+              <div class="risk-icon-circle">${item.icon}</div>
+              <div>
+                <h2 style="font-size:18px; font-weight:800; color:inherit;">${item.title}</h2>
+                <div class="risk-metric">${item.data.metric[lang]}</div>
+              </div>
+            </div>
+            <span class="risk-pill">
+              <span class="dot dot-${lvl}"></span>
+              ${item.data.label[lang]}
+            </span>
+          </div>
+          <p class="risk-advice">${item.data.advice[lang]}</p>
+        </div>
+      `;
+    }).join('');
+
+    // Timeline bar (07:00 to 19:00 in 2h blocks)
+    const times = ['07:00', '09:00', '11:00', '13:00', '15:00', '17:00', '19:00'];
+    document.getElementById('timelineSlots').innerHTML = data.timeline.map((clr, idx) => `
+      <div class="t-slot">
+        <div class="t-bar t-${clr}"></div>
+        <span class="t-label">${times[idx]}</span>
+      </div>
+    `).join('');
+
+    document.getElementById('bestTimeSummary').textContent = data.bestText[lang];
+
+    // Daily safety tip personalised with optional health notes
+    let tip = data.tip[lang];
+    if (state.healthNotes.includes('asthma')) {
+      tip += lang === 'th'
+        ? ' • เนื่องจากคุณระบุว่าไวต่อฝุ่น ควรพกหน้ากาก N95 และยาพ่นประจำตัวเสมอ'
+        : ' • Since you noted asthma/dust sensitivity, keep an N95 mask & inhaler handy.';
+    } else if (state.healthNotes.includes('heat')) {
+      tip += lang === 'th'
+        ? ' • เนื่องจากคุณแพ้ความร้อน ควรพักในห้องแอร์หรือที่ร่มให้บ่อยขึ้น'
+        : ' • Since you noted heat sensitivity, take extra cooling breaks in shade.';
+    }
+    document.getElementById('dailyTipText').textContent = tip;
+  }
+
+  function toggleSpeakAdvice() {
+    if (state.speaking) {
+      stopSpeaking();
+      return;
+    }
+
+    const lang = state.lang;
+    const data = riskScenarios[state.scenario];
+    const zoneLabel = state.zone === 'Bangkok'
+      ? (lang === 'th' ? 'กรุงเทพมหานคร' : 'Bangkok')
+      : (lang === 'th' ? 'ปทุมธานี' : 'Pathum Thani');
+
+    const speechText = lang === 'th'
+      ? `สวัสดีครับ จาก RiderShield พื้นที่ ${zoneLabel} วันนี้ ความร้อนระดับ${data.heat.label.th} ${data.heat.advice.th} ฝุ่น PM2.5 ระดับ${data.pm25.label.th} ${data.pm25.advice.th} และฝนหรือน้ำท่วมระดับ${data.flood.label.th} ${data.bestText.th}`
+      : `Hello from RiderShield for ${zoneLabel}. Today's heat risk is ${data.heat.label.en}: ${data.heat.advice.en} PM2.5 is ${data.pm25.label.en}: ${data.pm25.advice.en} Rain and flood risk is ${data.flood.label.en}. ${data.bestText.en}`;
+
+    const caption = document.getElementById('voiceCaption');
+    caption.textContent = speechText;
+    caption.classList.add('show');
+
+    state.speaking = true;
+    document.getElementById('listenBtnText').textContent = i18n[lang].stopListenBtn;
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(speechText);
+      utter.lang = lang === 'th' ? 'th-TH' : 'en-US';
+      utter.rate = 0.96;
+      utter.onend = () => stopSpeaking(false);
+      utter.onerror = () => {
+        // Keep caption visible for demo even if browser has no TTS audio device
+        setTimeout(() => stopSpeaking(false), 5000);
+      };
+      window.speechSynthesis.speak(utter);
+    } else {
+      setTimeout(() => stopSpeaking(false), 6000);
+    }
+  }
+
+  function stopSpeaking(hideCaption = true) {
+    state.speaking = false;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    document.getElementById('listenBtnText').textContent = i18n[state.lang].listenBtn;
+    if (hideCaption) document.getElementById('voiceCaption').classList.remove('show');
+  }
+
+  // =========================================================
+  // SCREEN 4: ASK RIDERSHIELD (GEMINI API + SMART FALLBACK)
+  // =========================================================
+  function initChatWelcome() {
+    state.chatHistory = [];
+    const box = document.getElementById('chatMessages');
+    box.innerHTML = '';
+    const welcome = state.lang === 'th'
+      ? 'สวัสดีครับ! ผมคือ RiderShield เพื่อนคู่คิดด้านความปลอดภัย ถามได้เลยครับว่าจะขี่ตอนนี้ปลอดภัยไหม ควรพักที่ไหน หรือถ้าฝนตกน้ำท่วมต้องทำยังไง'
+      : 'Hi! I\'m RiderShield, your safety buddy. Ask me if it\'s safe to ride now, where to cool down, or what to do if it floods.';
+    appendMessage('bot', welcome);
+    renderQuickChips();
+  }
+
+  function renderQuickChips() {
+    const chips = state.lang === 'th'
+      ? [
+          'ตอนนี้ขี่ปลอดภัยไหม?',
+          'พักที่ไหนดี?',
+          'ถ้าน้ำท่วมทำยังไง?',
+          'เริ่มเวียนหัวทำไงดี?'
+        ]
+      : [
+          'Is it safe to ride now?',
+          'Where can I rest?',
+          'What if it floods?',
+          'I feel dizzy riding'
+        ];
+    document.getElementById('quickChips').innerHTML = chips.map(txt =>
+      `<button class="quick-chip" onclick="sendQuick('${txt.replace(/'/g, "\\'")}')">${txt}</button>`
+    ).join('');
+  }
+
+  function updateChatStatus() {
+    const badge = document.getElementById('aiModeBadge');
+    if (state.geminiKey) {
+      badge.textContent = state.lang === 'th' ? 'โหมด: Gemini AI (เชื่อมต่อแล้ว)' : 'Mode: Gemini AI Live';
+      badge.style.color = '#0D6158';
+    } else {
+      badge.textContent = state.lang === 'th' ? 'โหมด: ตัวอย่างคำตอบ (Fallback)' : 'Mode: Sample Fallback';
+      badge.style.color = 'var(--navy)';
+    }
+  }
+
+  function appendMessage(role, text) {
+    const box = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = `msg ${role === 'user' ? 'msg-user' : 'msg-bot'}`;
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function sendQuick(text) {
+    document.getElementById('chatInput').value = text;
+    sendChat();
+  }
+
+  async function sendChat() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = '';
+    appendMessage('user', text);
+    state.chatHistory.push({ role: 'user', text });
+
+    // Typing indicator
+    const box = document.getElementById('chatMessages');
+    const typing = document.createElement('div');
+    typing.className = 'msg msg-bot';
+    typing.textContent = state.lang === 'th' ? 'กำลังคิดคำแนะนำ...' : 'Checking safety guidance...';
+    box.appendChild(typing);
+    box.scrollTop = box.scrollHeight;
+
+    let reply = '';
+    if (state.geminiKey) {
+      try {
+        reply = await callGemini(text);
+      } catch (err) {
+        console.warn('Gemini fallback triggered:', err);
+        reply = getScriptedFallback(text);
+      }
+    } else {
+      await new Promise(r => setTimeout(r, 450));
+      reply = getScriptedFallback(text);
+    }
+
+    typing.remove();
+    appendMessage('bot', reply);
+    state.chatHistory.push({ role: 'model', text: reply });
+  }
+
+  async function callGemini(userText) {
+    const d = riskScenarios[state.scenario];
+    const sysPrompt = `You are RiderShield, a friendly AI climate safety buddy for food/parcel delivery riders in Bangkok and Pathum Thani, Thailand.
+Current context (sample scenario): Zone=${state.zone}, Risk=${state.scenario.toUpperCase()} (Heat: ${d.heat.metric.en}, PM2.5: ${d.pm25.metric.en}, Flood: ${d.flood.metric.en}). Optional rider health notes: ${state.healthNotes.join(', ') || 'none'}.
+STRICT RULES:
+1. Give general safety guidance ONLY, NOT medical diagnosis.
+2. Always prioritise rider safety and health over earnings or working longer hours.
+3. Keep answers short (2–4 concise sentences) in simple ${state.lang === 'th' ? 'Thai' : 'English'}.
+4. Add a clear emergency prompt (stop riding immediately, move to shade/safety, call 1669 in Thailand) for serious symptoms such as dizziness, fainting, confusion, or chest pain.
+5. Remind the rider to follow official warnings (Thai Meteorological Department / TMD, Pollution Control Department / Air4Thai, DDPM).`;
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysPrompt }] },
+        contents: [{ role: 'user', parts: [{ text: userText }] }],
+        generationConfig: { temperature: 0.4, maxOutputTokens: 260 }
+      })
+    });
+
+    if (!res.ok) throw new Error('API error ' + res.status);
+    const json = await res.json();
+    const out = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!out) throw new Error('Empty response');
+    return out.trim();
+  }
+
+  function getScriptedFallback(q) {
+    const low = q.toLowerCase();
+    const lang = state.lang;
+    const isHigh = state.scenario === 'high';
+    const isMed = state.scenario === 'medium';
+
+    // Emergency symptoms check
+    if (/(dizz|chest|faint|breath|pain|เวียน|หน้ามืด|เจ็บหน้าอก|แน่นหน้าอก|หายใจไม่)/.test(low)) {
+      return lang === 'th'
+        ? '⚠️ หากรู้สึกเวียนหัว หน้ามืด หรือแน่นหน้าอก ให้จอดรถในที่ร่มทันที ห้ามฝืนขี่ต่อเด็ดขาด! ดื่มน้ำช้าๆ และหากอาการไม่ดีขึ้นให้โทร 1669 ทันที (นี่คือคำแนะนำความปลอดภัยเบื้องต้น ไม่ใช่การวินิจฉัยโรค โปรดติดตามประกาศทางการ)'
+        : '⚠️ If you feel dizzy, faint, or have chest pain, stop riding immediately and move into shade or AC. Never push through these symptoms—call 1669 right away if it doesn\'t pass. (General safety guidance only, not medical diagnosis.)';
+    }
+
+    // Flood / rain check
+    if (/(flood|rain|water|storm|ท่วม|ฝน|น้ำขัง)/.test(low)) {
+      return lang === 'th'
+        ? '🌧️ ห้ามขี่ลุยน้ำท่วมสูงกว่าครึ่งล้อหรือน้ำไหลเชี่ยว เสี่ยงเครื่องดับและท่อเปิด อันตรายกว่าการยกเลิกออเดอร์ครับ ให้จอดหลบในปั๊มน้ำมันหรือห้าง และติดตามประกาศกรมอุตุฯ / ปภ. เสมอ'
+        : '🌧️ Never ride through water deeper than half a wheel or fast currents—safety comes before any order. Shelter at a safe petrol station or mall and follow official TMD / DDPM flood warnings.';
+    }
+
+    // Rest spots check
+    if (/(rest|shade|cool|water|break|พัก|ร่ม|น้ำดื่ม)/.test(low)) {
+      return lang === 'th'
+        ? `🥤 ในโซน${state.zone === 'Bangkok' ? 'กรุงเทพฯ' : 'ปทุมธานี'} แนะนำพัก 10–15 นาทีในร้านสะดวกซื้อ ห้องแอร์ปั๊มน้ำมัน หรือจุดพักไรเดอร์ที่มีร่มเงา ดื่มน้ำเปล่าหรือเกลือแร่ และเช็กอาการตัวเองก่อนรับรอบถัดไปครับ`
+        : `🥤 In ${state.zone}, take a 10–15 min break inside an air-conditioned convenience store, shaded petrol station, or mall hub. Sip water before accepting your next trip.`;
+    }
+
+    // Safe to ride now?
+    if (/(safe|now|ride|pm2\.?5|heat|ปลอดภัย|ตอนนี้|ขี่ได้|ฝุ่น|ร้อน)/.test(low)) {
+      if (isHigh) {
+        return lang === 'th'
+          ? '🔴 วันนี้ความเสี่ยงสูงทั้งแดด ฝุ่น และฝน แนะนำให้พักช่วงแดดจัดหรือฝนหนัก อย่ารีบทำรอบเกินกำลังครับ สวมหน้ากาก N95 และติดตามเตือนภัยจากกรมอุตุฯ / Air4Thai หากเวียนหัวหรือแน่นหน้าอกให้หยุดทันทีและโทร 1669'
+          : '🔴 Today is High Risk (heat, smoke, and storm). Pause during peak heat or heavy rain—your health comes before earnings. Wear an N95 mask, follow TMD/Air4Thai alerts, and call 1669 if you feel dizzy or chest pain.';
+      }
+      if (isMed) {
+        return lang === 'th'
+          ? '🟡 ขี่ได้แต่ควรระวังเป็นพิเศษครับ พักเข้าร่มทุก 1 ชั่วโมง ดื่มน้ำบ่อยๆ และใส่หน้ากากกันฝุ่น PM2.5 ไม่ต้องฝืนรับงานติดกันช่วงเที่ยง ติดตามประกาศกรมอุตุฯ และ Air4Thai ด้วยนะครับ'
+          : '🟡 You can ride with caution: rest in shade every hour, drink water, and wear a mask for PM2.5. Avoid back-to-back midday runs and keep an eye on TMD / Air4Thai alerts.';
+      }
+      return lang === 'th'
+        ? '🟢 สภาพอากาศวันนี้ความเสี่ยงต่ำ วิ่งงานได้ตามปกติครับ แต่อย่าลืมจิบน้ำเป็นระยะ พักเมื่อเหนื่อย และติดตามประกาศกรมอุตุฯ เสมอ (หากมีอาการหน้ามืดหรือแน่นหน้าอก ให้หยุดทันทีและโทร 1669)'
+        : '🟢 Conditions look low-risk right now! Still remember to hydrate regularly, rest whenever tired, and follow official weather alerts. (Stop & call 1669 if dizzy or chest pain occurs.)';
+    }
+
+    // Generic protective fallback
+    return lang === 'th'
+      ? '🛡️ RiderShield พร้อมช่วยครับ ความปลอดภัยของคุณสำคัญกว่าค่ารอบเสมอ แนะนำดื่มน้ำ พักในที่ร่มทุกชั่วโมง และติดตามเตือนภัยจากกรมอุตุฯ / Air4Thai หากมีอาการเวียนหัวหรือแน่นหน้าอกให้หยุดขี่และโทร 1669 (คำแนะนำความปลอดภัยเบื้องต้น ไม่ใช่การวินิจฉัยโรค)'
+      : '🛡️ Safety always comes before earnings. Take shade breaks, stay hydrated, and follow official TMD & Air4Thai warnings. If you experience dizziness or chest pain, stop riding and call 1669. (General safety guidance only, not medical diagnosis.)';
+  }
+
+  function triggerVoiceInput() {
+    const micBtn = document.getElementById('micBtn');
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (SpeechRec) {
+      try {
+        const rec = new SpeechRec();
+        rec.lang = state.lang === 'th' ? 'th-TH' : 'en-US';
+        rec.interimResults = false;
+        micBtn.classList.add('listening');
+
+        rec.onresult = (e) => {
+          const transcript = e.results[0][0].transcript;
+          micBtn.classList.remove('listening');
+          document.getElementById('chatInput').value = transcript;
+          sendChat();
+        };
+        rec.onerror = () => {
+          micBtn.classList.remove('listening');
+          simulateVoiceSample();
+        };
+        rec.onend = () => micBtn.classList.remove('listening');
+        rec.start();
+        return;
+      } catch (e) {
+        micBtn.classList.remove('listening');
+      }
+    }
+    simulateVoiceSample();
+  }
+
+  function simulateVoiceSample() {
+    const micBtn = document.getElementById('micBtn');
+    micBtn.classList.add('listening');
+    setTimeout(() => {
+      micBtn.classList.remove('listening');
+      const sample = state.lang === 'th'
+        ? 'ตอนนี้ขี่ปลอดภัยไหม? รู้สึกแดดแรงมาก'
+        : 'Is it safe to ride now? It feels very hot.';
+      document.getElementById('chatInput').value = sample;
+      sendChat();
+    }, 800);
+  }
+
+  // =========================================================
+  // SCREEN 5: WEEKLY SUMMARY & FEEDBACK
+  // =========================================================
+  function renderWeekly() {
+    const lang = state.lang;
+    const chart = document.getElementById('weeklyChart');
+    chart.innerHTML = weeklySample.map(d => {
+      const h = d.breaks * 30;
+      const dotClr = d.risk === 'red' ? 'dot-red' : d.risk === 'amber' ? 'dot-amber' : 'dot-green';
+      return `
+        <div class="bar-col">
+          <div class="bar-stack">
+            <div class="bar-breaks" style="height:${h}px;" title="${d.breaks} breaks (sample)"></div>
+            <span class="bar-risk-dot dot ${dotClr}"></span>
+          </div>
+          <span class="bar-day">${lang === 'th' ? d.dayTh : d.dayEn}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function setThumb(type) {
+    state.feedbackThumb = type;
+    document.getElementById('thumbUp').className = 'thumb-btn' + (type === 'up' ? ' active-up' : '');
+    document.getElementById('thumbDown').className = 'thumb-btn' + (type === 'down' ? ' active-down' : '');
+  }
+
+  function submitFeedback() {
+    const box = document.getElementById('feedbackSaved');
+    const lang = state.lang;
+    box.style.display = 'block';
+    box.textContent = lang === 'th'
+      ? 'ขอบคุณสำหรับความคิดเห็น! (บันทึกในแบบจำลองตัวอย่างเรียบร้อย)'
+      : 'Thank you for your feedback! (Saved in concept mockup)';
+  }
+
+  // =========================================================
+  // PRESENTER HELPERS & GEMINI MODAL
+  // =========================================================
+  function openApiModal() {
+    document.getElementById('geminiKeyInput').value = state.geminiKey;
+    document.getElementById('apiModal').classList.add('show');
+  }
+
+  function closeApiModal() {
+    document.getElementById('apiModal').classList.remove('show');
+  }
+
+  function saveApiKey() {
+    const val = document.getElementById('geminiKeyInput').value.trim();
+    state.geminiKey = val;
+    if (val) {
+      localStorage.setItem('ridershield_gemini_key', val);
+    } else {
+      localStorage.removeItem('ridershield_gemini_key');
+    }
+    closeApiModal();
+    updateChatStatus();
+  }
+
+  function toggleScreenshotMode() {
+    document.getElementById('stage').classList.toggle('screenshot-clean');
+  }
+
+  // Initialize App
+  setLang('th');
+  renderToday();
+  renderWeekly();
+  initChatWelcome();
+</script>
+</body>
+</html>
